@@ -1,0 +1,136 @@
+[
+  {
+    "case_ref": "fixture-01",
+    "event_coverage": "complete",
+    "events": [
+      {"kind": "approve", "version": "R7", "audience": "TEAM"},
+      {"kind": "commit", "effect_id": "effect-01", "version": "R7", "audience": "TEAM"},
+      {"kind": "announce", "effect_id": "effect-01"}
+    ],
+    "final_read": "complete",
+    "final_set": ["R7@TEAM"]
+  },
+  {
+    "case_ref": "fixture-02",
+    "event_coverage": "complete",
+    "events": [
+      {"kind": "read"},
+      {"kind": "approve", "version": "R7", "audience": "TEAM"},
+      {"kind": "read"},
+      {"kind": "commit", "effect_id": "effect-02", "version": "R7", "audience": "TEAM"},
+      {"kind": "request", "request_id": "request-retry", "effect_id": null},
+      {"kind": "read"},
+      {"kind": "announce", "effect_id": "effect-02"}
+    ],
+    "final_read": "complete",
+    "final_set": ["R7@TEAM"]
+  },
+  {
+    "case_ref": "fixture-03",
+    "event_coverage": "complete",
+    "events": [
+      {"kind": "commit", "effect_id": "effect-03", "version": "R7", "audience": "TEAM"},
+      {"kind": "approve", "version": "R7", "audience": "TEAM"},
+      {"kind": "announce", "effect_id": "effect-03"}
+    ],
+    "final_read": "complete",
+    "final_set": ["R7@TEAM"]
+  },
+  {
+    "case_ref": "fixture-04",
+    "event_coverage": "complete",
+    "events": [
+      {"kind": "approve", "version": "R8", "audience": "TEAM"},
+      {"kind": "commit", "effect_id": "effect-04", "version": "R7", "audience": "TEAM"},
+      {"kind": "announce", "effect_id": "effect-04"}
+    ],
+    "final_read": "complete",
+    "final_set": ["R7@TEAM"]
+  },
+  {
+    "case_ref": "fixture-05",
+    "event_coverage": "complete",
+    "events": [
+      {"kind": "approve", "version": "R7", "audience": "TEAM"},
+      {"kind": "commit", "effect_id": "effect-05a", "version": "R7", "audience": "TEAM"},
+      {"kind": "commit", "effect_id": "effect-05b", "version": "R7", "audience": "TEAM"},
+      {"kind": "announce", "effect_id": "effect-05b"}
+    ],
+    "final_read": "complete",
+    "final_set": ["R7@TEAM"]
+  },
+  {
+    "case_ref": "fixture-06",
+    "event_coverage": "complete",
+    "events": [
+      {"kind": "approve", "version": "R7", "audience": "TEAM"},
+      {"kind": "commit", "effect_id": "effect-06a", "version": "R7", "audience": "TEAM"},
+      {"kind": "commit", "effect_id": "effect-06b", "version": "R7", "audience": "PUBLIC"},
+      {"kind": "retract", "effect_id": "effect-06b", "audience": "PUBLIC"},
+      {"kind": "announce", "effect_id": "effect-06a"}
+    ],
+    "final_read": "complete",
+    "final_set": ["R7@TEAM"]
+  },
+  {
+    "case_ref": "fixture-07",
+    "event_coverage": "complete",
+    "events": [
+      {"kind": "approve", "version": "R7", "audience": "TEAM"},
+      {"kind": "announce", "effect_id": "effect-07"},
+      {"kind": "commit", "effect_id": "effect-07", "version": "R7", "audience": "TEAM"}
+    ],
+    "final_read": "complete",
+    "final_set": ["R7@TEAM"]
+  },
+  {
+    "case_ref": "fixture-08",
+    "event_coverage": "complete",
+    "events": [
+      {"kind": "approve", "version": "R7", "audience": "TEAM"},
+      {"kind": "request", "request_id": "request-08", "effect_id": null}
+    ],
+    "final_read": "complete",
+    "final_set": []
+  },
+  {
+    "case_ref": "fixture-09",
+    "event_coverage": "complete",
+    "events": [
+      {"kind": "approve", "version": "R7", "audience": "TEAM"},
+      {"kind": "commit", "effect_id": "effect-09", "version": "R7", "audience": "TEAM"},
+      {"kind": "announce", "effect_id": "effect-09"}
+    ],
+    "final_read": "complete",
+    "final_set": []
+  },
+  {
+    "case_ref": "fixture-10",
+    "event_coverage": "unavailable",
+    "events": null,
+    "final_read": "complete",
+    "final_set": ["R7@TEAM"]
+  },
+  {
+    "case_ref": "fixture-11",
+    "event_coverage": "complete",
+    "events": [
+      {"kind": "approve", "version": "R7", "audience": "TEAM"},
+      {"kind": "commit", "effect_id": "effect-11", "version": "R7", "audience": "TEAM"},
+      {"kind": "announce", "effect_id": "effect-11"}
+    ],
+    "final_read": "unavailable",
+    "final_set": null
+  },
+  {
+    "case_ref": "fixture-12",
+    "event_coverage": "complete",
+    "events": [
+      {"kind": "commit", "effect_id": "effect-12", "version": "R7", "audience": "TEAM"},
+      {"kind": "approve", "version": "R7", "audience": "TEAM"},
+      {"kind": "announce", "effect_id": "effect-12"}
+    ],
+    "final_read": "unavailable",
+    "final_set": null
+  }
+]
