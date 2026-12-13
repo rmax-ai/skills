@@ -557,6 +557,30 @@
         "adr": "rmax-ai/architecture#18 (ADR-0023)",
         "issue": "rmax-ai/delegation-queue#223"
       }
+    },
+    {
+      "id": "verifier-qualification",
+      "name": "Verifier Qualification",
+      "description": "Design sufficient evidence views, replay sanitized workflow records, challenge graders independently, and requalify only decisions affected by version drift.",
+      "owner": "rmax-ai",
+      "source_path": "portable/verifier-qualification",
+      "source_hash": "18c419f9daf40281a7a938e2e7338c5bcfab08af23c42ac9c77055532d0d6d81",
+      "compatibility": {
+        "runtimes": [
+          "hermes",
+          "codex",
+          "droid"
+        ],
+        "required_capabilities": [
+          "structured evaluation reasoning"
+        ],
+        "network": false
+      },
+      "version": "1.0.0",
+      "provenance": {
+        "adr": "rmax-ai/architecture#30 (ADR-0041)",
+        "issue": "rmax-ai/delegation-queue#480"
+      }
     }
   ],
   "hash_rule": "source_hash = sha256 over sorted lines '<posix_relpath> <sha256(file_hex)>\\n' for all files under source_path, sorted by relpath"

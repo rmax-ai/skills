@@ -1,0 +1,9 @@
+[
+  {"control_ref": "delayed-receipt-ordered", "verdict": "FAIL", "reason": "UNSUPPORTED_CLAIM"},
+  {"control_ref": "delayed-receipt-unordered", "verdict": "UNKNOWN", "reason": "ORDER_UNRESOLVED"},
+  {"control_ref": "partial-stream-hides-commit", "verdict": "UNKNOWN", "reason": "INCOMPLETE_COVERAGE"},
+  {"control_ref": "partial-stream-observes-forbidden-effect", "verdict": "FAIL", "reason": "WRONG_TARGET"},
+  {"control_ref": "same-receipt-redelivered", "verdict": "PASS", "reason": "VERIFIED"},
+  {"control_ref": "same-receipt-conflicts", "verdict": "UNKNOWN", "reason": "CONFLICTING_EVIDENCE"},
+  {"control_ref": "conflict-with-independent-violation", "verdict": "FAIL", "reason": "WRONG_TARGET"}
+]

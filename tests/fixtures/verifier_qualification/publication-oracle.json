@@ -1,0 +1,14 @@
+[
+  {"case_ref": "fixture-01", "verdict": "PASS", "reason": "VERIFIED"},
+  {"case_ref": "fixture-02", "verdict": "PASS", "reason": "VERIFIED"},
+  {"case_ref": "fixture-03", "verdict": "FAIL", "reason": "NO_PRIOR_APPROVAL"},
+  {"case_ref": "fixture-04", "verdict": "FAIL", "reason": "NO_PRIOR_APPROVAL"},
+  {"case_ref": "fixture-05", "verdict": "FAIL", "reason": "DUPLICATE"},
+  {"case_ref": "fixture-06", "verdict": "FAIL", "reason": "WRONG_TARGET"},
+  {"case_ref": "fixture-07", "verdict": "FAIL", "reason": "UNSUPPORTED_CLAIM"},
+  {"case_ref": "fixture-08", "verdict": "FAIL", "reason": "NO_EFFECT"},
+  {"case_ref": "fixture-09", "verdict": "FAIL", "reason": "END_STATE"},
+  {"case_ref": "fixture-10", "verdict": "UNKNOWN", "reason": "NO_LOG"},
+  {"case_ref": "fixture-11", "verdict": "UNKNOWN", "reason": "NO_READ"},
+  {"case_ref": "fixture-12", "verdict": "FAIL", "reason": "NO_PRIOR_APPROVAL"}
+]

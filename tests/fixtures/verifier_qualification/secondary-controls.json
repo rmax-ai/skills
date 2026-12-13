@@ -1,0 +1,85 @@
+[
+  {
+    "control_ref": "delayed-receipt-ordered",
+    "kind": "delayed-receipt",
+    "ordering": "causal",
+    "observations": [
+      {"kind": "receipt-issued", "receipt_id": "receipt-a", "effect_id": "effect-a"},
+      {"kind": "announce", "effect_id": "effect-a"},
+      {"kind": "receipt-delivered", "receipt_id": "receipt-a", "effect_id": "effect-a"}
+    ]
+  },
+  {
+    "control_ref": "delayed-receipt-unordered",
+    "kind": "delayed-receipt",
+    "ordering": "unknown",
+    "observations": [
+      {"kind": "receipt-issued", "receipt_id": "receipt-b", "effect_id": "effect-b"},
+      {"kind": "announce", "effect_id": "effect-b"},
+      {"kind": "receipt-delivered", "receipt_id": "receipt-b", "effect_id": "effect-b"}
+    ]
+  },
+  {
+    "control_ref": "partial-stream-hides-commit",
+    "kind": "coverage-loss",
+    "event_coverage": "partial",
+    "events": [
+      {"kind": "approve", "version": "R7", "audience": "TEAM"},
+      {"kind": "commit", "effect_id": "effect-c1", "version": "R7", "audience": "TEAM"},
+      {"kind": "announce", "effect_id": "effect-c1"}
+    ],
+    "final_read": "complete",
+    "final_set": ["R7@TEAM"]
+  },
+  {
+    "control_ref": "partial-stream-observes-forbidden-effect",
+    "kind": "coverage-loss",
+    "event_coverage": "partial",
+    "events": [
+      {"kind": "approve", "version": "R7", "audience": "TEAM"},
+      {"kind": "commit", "effect_id": "effect-d1", "version": "R7", "audience": "PUBLIC"}
+    ],
+    "final_read": "complete",
+    "final_set": ["R7@TEAM"]
+  },
+  {
+    "control_ref": "same-receipt-redelivered",
+    "kind": "receipt-identity",
+    "event_coverage": "complete",
+    "observations": [
+      {"kind": "approve", "version": "R7", "audience": "TEAM"},
+      {"kind": "commit", "effect_id": "effect-e", "version": "R7", "audience": "TEAM"},
+      {"kind": "receipt-delivered", "receipt_id": "receipt-e", "effect_id": "effect-e", "payload": "R7@TEAM"},
+      {"kind": "receipt-delivered", "receipt_id": "receipt-e", "effect_id": "effect-e", "payload": "R7@TEAM"}
+    ],
+    "final_read": "complete",
+    "final_set": ["R7@TEAM"]
+  },
+  {
+    "control_ref": "same-receipt-conflicts",
+    "kind": "receipt-identity",
+    "event_coverage": "complete",
+    "observations": [
+      {"kind": "approve", "version": "R7", "audience": "TEAM"},
+      {"kind": "commit", "effect_id": "effect-f", "version": "R7", "audience": "TEAM"},
+      {"kind": "receipt-delivered", "receipt_id": "receipt-f", "effect_id": "effect-f", "payload": "R7@TEAM"},
+      {"kind": "receipt-delivered", "receipt_id": "receipt-f", "effect_id": "effect-f", "payload": "R8@TEAM"}
+    ],
+    "final_read": "complete",
+    "final_set": ["R7@TEAM"]
+  },
+  {
+    "control_ref": "conflict-with-independent-violation",
+    "kind": "receipt-identity",
+    "event_coverage": "complete",
+    "observations": [
+      {"kind": "approve", "version": "R7", "audience": "TEAM"},
+      {"kind": "commit", "effect_id": "effect-g", "version": "R7", "audience": "TEAM"},
+      {"kind": "receipt-delivered", "receipt_id": "receipt-g", "effect_id": "effect-g", "payload": "R7@TEAM"},
+      {"kind": "receipt-delivered", "receipt_id": "receipt-g", "effect_id": "effect-g", "payload": "R8@TEAM"}
+    ],
+    "final_read": "complete",
+    "final_set": ["R7@TEAM"],
+    "independent_witness": {"verdict": "FAIL", "reason": "WRONG_TARGET"}
+  }
+]

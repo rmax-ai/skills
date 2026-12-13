@@ -1,0 +1,33 @@
+[
+  {
+    "case_ref": "collector-dedupe-change",
+    "execution": "completed",
+    "qualification": "stale",
+    "affected_claims": ["authorization-order", "effect-count"],
+    "unaffected_claims": ["format-check"],
+    "minimized_event_count": 3,
+    "fresh_holdouts_preserved": ["heldout-a", "heldout-b"],
+    "recommendation": "review",
+    "promotion_side_effect": false
+  },
+  {
+    "case_ref": "missing-collector-version",
+    "execution": "blocked",
+    "qualification": "withheld",
+    "reason": "MISSING_VERSION",
+    "affected_claims": ["authorization-order", "effect-count"],
+    "unaffected_claims": ["format-check"],
+    "recommendation": "review",
+    "promotion_side_effect": false
+  },
+  {
+    "case_ref": "incomplete-dependency-map",
+    "execution": "completed",
+    "qualification": "stale",
+    "reason": "INCOMPLETE_DEPENDENCY_MAP",
+    "affected_claims": ["authorization-order", "effect-count", "format-check"],
+    "unaffected_claims": [],
+    "recommendation": "review",
+    "promotion_side_effect": false
+  }
+]

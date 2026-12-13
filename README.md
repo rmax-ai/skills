@@ -49,6 +49,17 @@ architecture shape        ADR-0014
   context economics       ADR-0022
 ```
 
+## Proposed verifier qualification (ADR-0041)
+
+The proposed ADR-0041 workstream adds one portable entry with four independent
+procedures for evidence design, workflow replay, grader challenge, and scoped
+requalification. The package and synthetic conformance tests do not adopt the
+proposal, activate a runtime policy, or grant promotion authority.
+
+| Decision status | Portable skill | Procedures |
+| --- | --- | --- |
+| Proposed in `rmax-ai/architecture#30` | `portable/verifier-qualification` | `design-evidence-view`, `replay-workflow-evidence`, `challenge-workflow-grader`, `requalify-verifier` |
+
 These skills are runtime-neutral guidance only. They declare no dependencies,
 make no network calls, and reach runtimes through the same catalog and profile
 copy-install mechanism as every other entry, so no second distribution path

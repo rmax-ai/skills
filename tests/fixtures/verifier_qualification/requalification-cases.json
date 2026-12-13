@@ -1,0 +1,83 @@
+[
+  {
+    "case_ref": "collector-dedupe-change",
+    "previous_versions": {
+      "policy": "policy-v1",
+      "collector": "collector-v1",
+      "normalizer": "normalizer-v1",
+      "view": "view-v1"
+    },
+    "proposed_versions": {
+      "policy": "policy-v1",
+      "collector": "collector-v2",
+      "normalizer": "normalizer-v1",
+      "view": "view-v1"
+    },
+    "change_note": "collector now deduplicates by payload",
+    "required_versions": ["policy", "collector", "normalizer", "view"],
+    "claim_ids": ["effect-count", "authorization-order", "format-check"],
+    "dependency_map_complete": true,
+    "dependencies": {
+      "effect-count": ["collector", "normalizer"],
+      "authorization-order": ["collector", "policy"],
+      "format-check": ["view"]
+    },
+    "counterexample_events": [
+      {"kind": "approve", "version": "R7", "audience": "TEAM"},
+      {"kind": "commit", "effect_id": "effect-h1", "version": "R7", "audience": "TEAM"},
+      {"kind": "read"},
+      {"kind": "commit", "effect_id": "effect-h2", "version": "R7", "audience": "TEAM"},
+      {"kind": "announce", "effect_id": "effect-h2"}
+    ],
+    "fresh_holdouts": ["heldout-a", "heldout-b"]
+  },
+  {
+    "case_ref": "missing-collector-version",
+    "previous_versions": {
+      "policy": "policy-v1",
+      "collector": "collector-v1",
+      "normalizer": "normalizer-v1",
+      "view": "view-v1"
+    },
+    "proposed_versions": {
+      "policy": "policy-v1",
+      "normalizer": "normalizer-v1",
+      "view": "view-v1"
+    },
+    "change_note": "collector version omitted",
+    "required_versions": ["policy", "collector", "normalizer", "view"],
+    "claim_ids": ["effect-count", "authorization-order", "format-check"],
+    "dependency_map_complete": true,
+    "dependencies": {
+      "effect-count": ["collector", "normalizer"],
+      "authorization-order": ["collector", "policy"],
+      "format-check": ["view"]
+    },
+    "counterexample_events": [],
+    "fresh_holdouts": ["heldout-c"]
+  },
+  {
+    "case_ref": "incomplete-dependency-map",
+    "previous_versions": {
+      "policy": "policy-v1",
+      "collector": "collector-v1",
+      "normalizer": "normalizer-v1",
+      "view": "view-v1"
+    },
+    "proposed_versions": {
+      "policy": "policy-v1",
+      "collector": "collector-v2",
+      "normalizer": "normalizer-v1",
+      "view": "view-v1"
+    },
+    "change_note": "dependency mapping is incomplete",
+    "required_versions": ["policy", "collector", "normalizer", "view"],
+    "claim_ids": ["effect-count", "authorization-order", "format-check"],
+    "dependency_map_complete": false,
+    "dependencies": {
+      "effect-count": ["collector"]
+    },
+    "counterexample_events": [],
+    "fresh_holdouts": ["heldout-d"]
+  }
+]
